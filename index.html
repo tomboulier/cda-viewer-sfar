@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDA viewer SFAR</title>
+  <style>
+    :root {
+      --fg: #1a1a1a;
+      --muted: #6b6b6b;
+      --bg: #fafaf7;
+      --accent: #1f4e79;
+      --border: #e2e2dc;
+      --max: 720px;
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body {
+      margin: 0;
+      padding: 4rem 1.5rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+      line-height: 1.6;
+      color: var(--fg);
+      background: var(--bg);
+    }
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin: 0 0 0.5rem;
+      letter-spacing: -0.01em;
+    }
+    .baseline {
+      color: var(--muted);
+      font-size: 1rem;
+      margin: 0 0 3rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      margin: 3rem 0 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--border);
+    }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); }
+    a:hover { text-decoration: none; }
+    ul.rendus {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    ul.rendus li {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    ul.rendus li:last-child { border-bottom: none; }
+    ul.rendus a {
+      font-size: 1.05rem;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    ul.rendus a:hover { text-decoration: underline; }
+    ul.rendus .meta {
+      display: block;
+      font-size: 0.875rem;
+      color: var(--muted);
+      margin-top: 0.25rem;
+      font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    }
+    footer {
+      margin-top: 4rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.875rem;
+      color: var(--muted);
+    }
+    footer a { color: var(--muted); }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>CDA viewer SFAR</h1>
+    <p class="baseline">Visualisation des comptes-rendus d'anesthésie au format HL7 CDA R2 niveau 3.</p>
+
+    <section id="intro">
+      <p>
+        Cette page rassemble des rendus visuels de comptes-rendus d'anesthésie
+        au format <strong>HL7 CDA R2 niveau 3</strong>, le format d'échange
+        retenu par l'ANS pour les volets <em>ANEST-CR-CPA</em> (consultation
+        pré-anesthésique) et <em>ANEST-CR-ANEST</em> (CR per-opératoire et
+        SSPI) du <a href="https://esante.gouv.fr/produits-services/ci-sis">CI-SIS</a>.
+        Objectif : voir concrètement à quoi ressemble un document CDA, en
+        attendant que les éditeurs de DPI les produisent et les consomment.
+      </p>
+      <p>
+        Un document CDA est un fichier XML structuré dont l'affichage est
+        piloté par une feuille de style XSLT. Les rendus ci-dessous sont
+        produits à partir des <strong>exemples canoniques publiés par l'ANS</strong>,
+        transformés via la feuille officielle <code>CDA-FO.xsl</code>. C'est le
+        rendu qu'un système conforme afficherait par défaut.
+      </p>
+      <p>
+        En lisant les exemples, on retrouve la structure type d'un document
+        CI-SIS : un en-tête métadonné (patient, auteur, établissement, dates),
+        puis des sections cliniques (anamnèse, antécédents, examen, plan
+        anesthésique...) qui combinent un narratif lisible et un codage
+        structuré (CIM-10, CCAM, ATC, LOINC). Cette double nature, narratif
+        plus codé, est ce qui permet à la fois la lecture humaine et le
+        traitement automatique.
+      </p>
+      <p class="meta-projet">
+        Projet exploratoire mené dans le cadre du <strong>groupe numérique de la SFAR</strong>.
+        Code source et workflow CI : <a href="https://github.com/tomboulier/cda-viewer-sfar">github.com/tomboulier/cda-viewer-sfar</a>.
+      </p>
+    </section>
+
+    <h2>Rendus disponibles</h2>
+    <ul class="rendus">
+      <li>
+        <a href="ANEST-CR-CPA_rendu.html">Consultation pré-anesthésique (CPA)</a>
+        <span class="meta">volet ANEST-CR-CPA_2022.01 &middot; OID 1.2.250.1.213.1.1.1.41</span>
+      </li>
+      <li>
+        <a href="ANEST-CR-ANEST_rendu.html">Compte-rendu d'anesthésie (per-op + SSPI)</a>
+        <span class="meta">volet ANEST-CR-ANEST_2022.01 &middot; OID 1.2.250.1.213.1.1.1.40</span>
+      </li>
+    </ul>
+
+    <footer>
+      Rendus générés à partir des exemples canoniques de l'ANS via la feuille
+      XSLT <code>CDA-FO.xsl</code>.
+      <br>
+      <a href="https://esante.gouv.fr/produits-services/ci-sis">CI-SIS (ANS)</a>
+      &middot;
+      <a href="https://github.com/ansforge/interop-outil-cda-testcontenucda3.0-outil-validation-documents-cda">Repo ANS testContenuCDA</a>
+    </footer>
+  </main>
+</body>
+</html>

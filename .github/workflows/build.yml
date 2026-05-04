@@ -1,0 +1,69 @@
+name: Build & Deploy CDA renders
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout du projet
+        uses: actions/checkout@v4
+
+      - name: Installation de Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Installation des dependances Python
+        run: pip install lxml
+
+      - name: Recuperation sparse de la feuille de style ANS
+        # On ne telecharge que FeuilleDeStyle/ et ExemplesCDA/ (sans les blobs
+        # des autres dossiers du repo ANS qui pese ~1 Go au total).
+        run: |
+          git clone \
+            --depth 1 \
+            --filter=blob:none \
+            --sparse \
+            https://github.com/ansforge/interop-outil-cda-testcontenucda3.0-outil-validation-documents-cda.git \
+            ans-cda
+          git -C ans-cda sparse-checkout set FeuilleDeStyle ExemplesCDA
+
+      - name: Generation des rendus HTML
+        run: |
+          mkdir -p dist
+          cp index.html dist/
+          python cda_to_html.py \
+            ans-cda/ExemplesCDA/ANEST-CR-CPA_2022.01.xml \
+            dist/ANEST-CR-CPA_rendu.html
+          python cda_to_html.py \
+            ans-cda/ExemplesCDA/ANEST-CR-ANEST_2022.01.xml \
+            dist/ANEST-CR-ANEST_rendu.html
+
+      - name: Preparation de l'artefact Pages
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploiement sur GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

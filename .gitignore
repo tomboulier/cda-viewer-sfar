@@ -1,0 +1,19 @@
+# Repo ANS cloné en local pour développement (~1 Go, dépendance externe)
+ans-cda/
+
+# Build local
+dist/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+
+# Plugins Claude Code (logs locaux)
+.remember/
